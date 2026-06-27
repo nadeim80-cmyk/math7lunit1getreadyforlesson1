@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 7 – Unit 1 – Get Ready for Lesson 1 – Engineer Nadeim</title>
+<style>
+:root{--bg:#f0f4ff;--main:#e84118;--teal:#0097e6;--blue:#273c75;--purple:#8c7ae6;--yellow:#ffd32a;--green:#44bd32;--red:#e84118;--orange:#e67e22;--gold:#ffd32a;--text:#2d3436;--shadow:0 8px 32px rgba(232,65,24,0.13);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--teal);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--blue);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#e84118 0%,#273c75 60%,#8c7ae6 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(232,65,24,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.28rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+/* NAME */
+.name-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.name-card{background:white;border-radius:28px;padding:40px 28px;box-shadow:var(--shadow);max-width:420px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.name-emoji{font-size:3.8rem;margin-bottom:10px;}
+.name-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.5rem;margin-bottom:8px;}
+.name-sub{color:#636e72;font-size:0.88rem;margin-bottom:22px;font-weight:700;line-height:1.6;}
+.name-input{width:100%;padding:14px 18px;border:3px solid #dfe6e9;border-radius:16px;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:16px;}
+.name-input:focus{border-color:var(--main);}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--orange));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(232,65,24,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+/* LESSON */
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.ar{direction:rtl;text-align:right;font-size:0.88rem;color:#636e72;font-weight:700;margin-top:-4px;margin-bottom:10px;}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.red{background:#fde8e4;border-left:5px solid var(--red);}
+.info-box.blue{background:#e8f0ff;border-left:5px solid var(--blue);}
+.info-box.teal{background:#e0f4ff;border-left:5px solid var(--teal);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.green{background:#e6f9e4;border-left:5px solid var(--green);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.teal .ib-title{color:var(--teal);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.green .ib-title{color:#1e7b17;}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#fde8e4;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.math-line{font-family:'Courier New',monospace;font-size:0.96rem;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:8px;padding:7px 12px;margin:5px 0;display:inline-block;}
+.ratio-display{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0;}
+.ratio-form{background:white;border:3px solid var(--main);border-radius:14px;padding:12px 20px;text-align:center;min-width:80px;}
+.ratio-form .big{font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--main);}
+.ratio-form .lbl{font-size:0.72rem;color:#636e72;font-weight:700;margin-top:3px;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#fde8e4;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,151,230,0.3);}
+.btn-lesson.go-quiz{background:linear-gradient(135deg,var(--main),var(--orange));color:white;box-shadow:0 6px 18px rgba(232,65,24,0.35);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+/* QUIZ */
+.quiz-screen{padding:14px;max-width:720px;margin:0 auto;}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.q-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.85rem;}
+.timer-badge{font-family:'Fredoka One',cursive;color:var(--orange);font-size:0.85rem;background:#fff3e6;padding:5px 11px;border-radius:50px;}
+.streak-badge{font-family:'Fredoka One',cursive;color:var(--red);font-size:0.85rem;background:#fde8e4;padding:5px 11px;border-radius:50px;}
+.points-badge{font-family:'Fredoka One',cursive;color:var(--teal);font-size:0.85rem;background:#e0f4ff;padding:5px 11px;border-radius:50px;}
+.progress-bar-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .5s ease;}
+.q-card{background:white;border-radius:22px;padding:20px 16px;box-shadow:var(--shadow);margin-bottom:12px;}
+.q-num{font-family:'Fredoka One',cursive;font-size:0.8rem;color:var(--purple);margin-bottom:5px;}
+.badge-row{margin-bottom:8px;}
+.source-tag{display:inline-block;padding:3px 11px;border-radius:50px;font-size:0.7rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.source-tag.exam{background:#fde8e4;color:var(--red);border:1px solid #f5aba0;}
+.source-tag.book{background:#e8f0ff;color:var(--blue);border:1px solid #a9c2ff;}
+.topic-badge{display:inline-block;padding:4px 11px;border-radius:50px;font-size:0.72rem;font-weight:800;margin-right:5px;margin-bottom:5px;}
+.q-text{font-family:'Fredoka One',cursive;font-size:0.98rem;color:var(--text);margin-bottom:10px;line-height:1.6;white-space:pre-line;}
+.q-ar{direction:rtl;text-align:right;font-size:0.87rem;color:#636e72;font-weight:700;margin-bottom:12px;}
+.options{display:flex;flex-direction:column;gap:9px;}
+.option-btn{background:#fde8e4;border:3px solid #f5aba0;border-radius:14px;padding:12px 14px;font-family:'Nunito',sans-serif;font-weight:800;font-size:0.93rem;color:var(--text);cursor:pointer;transition:all .2s;text-align:center;}
+.option-btn:hover:not(:disabled){background:#fbd0c9;border-color:var(--main);transform:translateY(-2px);}
+.option-btn.correct{background:#e6f9e4;border-color:var(--green);color:#1e7b17;}
+.option-btn.wrong{background:#ffe0e6;border-color:var(--red);color:var(--red);}
+.option-btn:disabled{cursor:default;}
+.action-row{display:flex;justify-content:center;gap:9px;margin-bottom:11px;flex-wrap:wrap;}
+.hint-btn{background:linear-gradient(135deg,var(--yellow),var(--orange));border:none;border-radius:50px;padding:9px 18px;font-family:'Fredoka One',cursive;font-size:0.85rem;color:white;cursor:pointer;box-shadow:0 4px 14px rgba(255,154,0,.35);display:flex;align-items:center;gap:5px;transition:transform .15s;}
+.hint-btn:hover{transform:scale(1.04);}
+.scratch-btn{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.steps-box{background:linear-gradient(135deg,#fde8e4,#fff3e6);border:2px solid var(--main);border-radius:13px;padding:12px 15px;margin-bottom:11px;display:none;animation:slideDown .3s ease;}
+.steps-box .steps-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.9rem;margin-bottom:7px;}
+.steps-box ol{margin-left:16px;font-size:0.83rem;color:#7a1a00;font-weight:700;line-height:1.75;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.scratchpad-box{background:#fafafa;border:2px dashed #b2bec3;border-radius:13px;padding:9px;margin-bottom:11px;display:none;}
+.scratchpad-title{font-family:'Fredoka One',cursive;font-size:0.8rem;color:#636e72;margin-bottom:5px;}
+#scratchCanvas{width:100%;height:180px;background:white;border-radius:9px;touch-action:none;display:block;border:1px solid #dfe6e9;cursor:crosshair;}
+.btn-clear-scratch{margin-top:7px;background:#fde8e4;color:var(--main);border:none;padding:6px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;}
+.feedback-box{border-radius:13px;padding:11px 14px;margin-top:11px;font-weight:700;font-size:0.9rem;display:none;animation:slideDown .3s ease;}
+.feedback-box.correct{background:#e6f9e4;color:#1e7b17;border:2px solid var(--green);}
+.feedback-box.wrong{background:#ffe0e6;color:var(--red);border:2px solid var(--red);}
+.btn-next{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.05rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(0,151,230,.35);transition:transform .15s;margin-top:11px;display:none;}
+.btn-next:hover{transform:translateY(-2px);}
+/* RESULT */
+.result-screen{padding:18px;max-width:720px;margin:0 auto;}
+.result-card{background:white;border-radius:26px;padding:28px 22px;box-shadow:var(--shadow);text-align:center;margin-bottom:14px;}
+.result-emoji{font-size:3.8rem;margin-bottom:7px;}
+.result-title{font-family:'Fredoka One',cursive;font-size:1.75rem;color:var(--main);margin-bottom:5px;}
+.result-name{font-size:0.95rem;color:#636e72;font-weight:700;margin-bottom:18px;}
+.score-circle{width:135px;height:135px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--orange));display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 8px 24px rgba(232,65,24,.35);}
+.score-num{font-family:'Fredoka One',cursive;font-size:2.2rem;color:white;line-height:1;}
+.score-label{font-size:0.7rem;color:rgba(255,255,255,.85);font-weight:700;}
+.stats-row{display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.stat-box{border-radius:14px;padding:12px 18px;min-width:85px;text-align:center;}
+.stat-box.s-correct{background:#e6f9e4;border:2px solid var(--green);}
+.stat-box.s-wrong{background:#ffe0e6;border:2px solid var(--red);}
+.stat-box.s-time{background:#fff3e6;border:2px solid var(--orange);}
+.stat-num{font-family:'Fredoka One',cursive;font-size:1.75rem;}
+.stat-box.s-correct .stat-num{color:#1e7b17;}
+.stat-box.s-wrong .stat-num{color:var(--red);}
+.stat-box.s-time .stat-num{color:var(--orange);}
+.stat-lbl{font-size:0.76rem;font-weight:700;color:#636e72;margin-top:2px;}
+.badges-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:5px;}
+.badge-chip{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--gold),var(--orange));color:white;padding:7px 14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.8rem;box-shadow:0 4px 12px rgba(225,112,85,.3);animation:pop .4s ease forwards;}
+.report-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--main);}
+.report-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.1rem;margin-bottom:12px;}
+.report-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:0.86rem;font-weight:700;color:var(--text);}
+.report-row:last-of-type{border-bottom:none;}
+.report-row span:last-child{color:var(--main);}
+.report-suggestion{background:#fde8e4;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:0.84rem;font-weight:700;color:#7a1a00;}
+.corrections-card{background:white;border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border-left:6px solid var(--red);}
+.corrections-title{font-family:'Fredoka One',cursive;color:var(--red);font-size:1.1rem;margin-bottom:12px;}
+.correction-item{background:#fff8f9;border-radius:13px;padding:11px 13px;margin-bottom:9px;border:1px solid #ffd6dc;}
+.corr-q{font-weight:700;color:var(--text);font-size:0.85rem;margin-bottom:5px;}
+.corr-your{color:var(--red);font-size:0.82rem;}
+.corr-right{color:var(--green);font-weight:800;font-size:0.85rem;margin-top:3px;}
+.btn-whatsapp{background:linear-gradient(135deg,#25D366,#128C7E);color:white;border:none;padding:15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(37,211,102,.35);transition:transform .15s;margin-bottom:11px;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;}
+.btn-whatsapp:hover{transform:translateY(-2px);}
+.btn-retry-wrong{background:linear-gradient(135deg,var(--blue),var(--teal));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(9,132,227,.3);margin-bottom:11px;transition:transform .15s;}
+.btn-retry-wrong:hover{transform:translateY(-2px);}
+.btn-retry-wrong.disabled{opacity:.5;cursor:default;}
+.btn-retry{background:linear-gradient(135deg,var(--orange),var(--gold));color:white;border:none;padding:13px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(225,112,85,.35);transition:transform .15s;}
+.btn-retry:hover{transform:translateY(-2px);}
+@keyframes pop{0%{transform:scale(0);opacity:0;}70%{transform:scale(1.3);}100%{transform:scale(1);opacity:1;}}
+/* GET READY banner */
+.gr-banner{background:linear-gradient(135deg,var(--main),var(--orange));border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center;color:white;}
+.gr-banner-title{font-family:'Fredoka One',cursive;font-size:1.3rem;}
+.gr-banner-sub{font-size:0.82rem;font-weight:700;opacity:.9;margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+
+<div class="header">
+  <div class="brand">⭐ ENGINEER NADEIM ⭐</div>
+  <div class="brand-phone">📞 01061782782</div>
+  <div class="header-title">🚦 Get Ready for Lesson 1: Ratio — النسبة</div>
+  <div class="header-sub">Grade 7 — Unit 1: Numbers and Operations on Them</div>
+</div>
+
+<!-- NAME SCREEN -->
+<div id="nameScreen" class="screen active">
+  <div class="name-screen">
+    <div class="name-card">
+      <div class="name-emoji">🚦</div>
+      <div class="name-title">Get Ready! — استعد!</div>
+      <div class="name-sub">قبل ما تبدأ الدرس الأول، خلينا نراجع النسبة سوا! 🎯<br>Enter your name to begin.</div>
+      <input type="text" class="name-input" id="studentName" placeholder="Your name here..." maxlength="40"/>
+      <button class="btn-start" onclick="_sl()">🚀 Let's Get Ready!</button>
+    </div>
+  </div>
+</div>
+
+<!-- LESSON SCREEN -->
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="gr-banner">
+      <div class="gr-banner-title">🚦 Get Ready for Lesson 1</div>
+      <div class="gr-banner-sub">Review before the main lesson — مراجعة قبل الدرس الأساسي</div>
+    </div>
+    <div class="lesson-top">
+      <div class="lesson-counter">📖 Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">⬅️ Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen" class="screen">
+  <div class="quiz-screen">
+    <div class="quiz-top">
+      <div class="q-counter">Q<span id="qNum">1</span>/<span id="qTotal">25</span></div>
+      <div class="timer-badge">⏱️ <span id="qTimer">0</span>s</div>
+      <div class="streak-badge">🔥 <span id="streakLive">0</span></div>
+      <div class="points-badge">⭐ <span id="pointsLive">0</span> pts</div>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="q-card">
+      <div class="q-num" id="qNumLabel">Q1</div>
+      <div id="badgeRow" class="badge-row"></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-ar" id="qAr"></div>
+      <div class="action-row">
+        <button class="hint-btn" onclick="_sh()">💡 Hint</button>
+        <button class="hint-btn scratch-btn" onclick="_ts()">✏️ Scratchpad</button>
+      </div>
+      <div class="steps-box" id="stepsBox"></div>
+      <div class="scratchpad-box" id="scratchpadBox">
+        <div class="scratchpad-title">✏️ Work it out here:</div>
+        <canvas id="scratchCanvas"></canvas>
+        <button class="btn-clear-scratch" onclick="_cs()">🧹 Clear</button>
+      </div>
+      <div class="options" id="optionsGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-next" id="btnNext" onclick="_nq()">Next ➡️</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-title" id="resultTitle">Amazing!</div>
+      <div class="result-name" id="resultName"></div>
+      <div class="score-circle"><div class="score-num" id="scoreNum">0</div><div class="score-label" id="scoreLabel">OUT OF 25</div></div>
+      <div class="stats-row">
+        <div class="stat-box s-correct"><div class="stat-num" id="statCorrect">0</div><div class="stat-lbl">✅ Correct</div></div>
+        <div class="stat-box s-wrong"><div class="stat-num" id="statWrong">0</div><div class="stat-lbl">❌ Wrong</div></div>
+        <div class="stat-box s-time"><div class="stat-num" id="statAvgTime">0s</div><div class="stat-lbl">⏱️ Avg</div></div>
+      </div>
+      <div id="starRow" style="font-size:1.9rem;margin-bottom:9px;"></div>
+      <div class="badges-row" id="badgesRow"></div>
+      <div id="gradeMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-top:7px;"></div>
+    </div>
+    <div class="report-card">
+      <div class="report-title">📋 Get Ready — Final Report</div>
+      <div class="report-row"><span>🎯 Accuracy</span><span id="repAccuracy">0%</span></div>
+      <div class="report-row"><span>⚡ Speed</span><span id="repSpeed">—</span></div>
+      <div class="report-row"><span>💪 Strengths</span><span id="repStrengths">—</span></div>
+      <div class="report-row"><span>📌 Needs Practice</span><span id="repWeak">—</span></div>
+      <div class="report-suggestion" id="repSuggestion"></div>
+    </div>
+    <div class="corrections-card" id="correctionsCard" style="display:none">
+      <div class="corrections-title">📝 Corrections — تعلّم من أخطائك!</div>
+      <div id="correctionsList"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryWrong" onclick="_rw()">🔁 Retry Wrong Questions Only</button>
+    <a id="waLink" class="btn-whatsapp" href="#" target="_blank">📲 Send Result to Engineer Nadeim</a>
+    <button class="btn-retry" onclick="_rq()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<!-- RETRY RESULT -->
+<div id="retryResultScreen" class="screen">
+  <div class="result-screen">
+    <div class="result-card">
+      <div class="result-emoji" id="retryEmoji">🔁</div>
+      <div class="result-title">Retry Complete!</div>
+      <div class="result-name" id="retryName"></div>
+      <div class="score-circle"><div class="score-num" id="retryScoreNum">0</div><div class="score-label" id="retryScoreLabel">FIXED</div></div>
+      <div id="retryMsg" style="font-family:'Fredoka One',cursive;font-size:0.98rem;color:#636e72;margin-bottom:9px;"></div>
+    </div>
+    <button class="btn-retry-wrong" id="btnRetryAgain" onclick="_ra()" style="display:none">🔁 Retry Still-Wrong</button>
+    <button class="btn-retry" onclick="_ss('resultScreen')">⬅️ Back to Report</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+setTimeout(function(){
+  const _chk=setInterval(function(){
+    const _b=document.querySelector('.brand');
+    if(!_b||_b.textContent.trim()!=='⭐ ENGINEER NADEIM ⭐'){
+      document.body.innerHTML='<div style="font-family:sans-serif;text-align:center;padding:40px;color:red;font-size:1.2rem">⛔ هذا الملف محمي ولا يمكن تعديله.</div>';
+      clearInterval(_chk);
+    }
+  },3000);
+},1500);
+
+// =================== LESSON SLIDES ===================
+const _LS=[
+{t:"🚦 Get Ready — ما هي النسبة؟",h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">📋 Ratio — النسبة</div>
+<p>A <strong>ratio</strong> is a method of comparing two quantities of the same kind.</p>
+<p>It expresses the relationship between a <strong>part and a part</strong>, a <strong>part and a whole</strong>, or a <strong>whole and a part</strong>.</p>
+<p class="ar">النسبة هي طريقة لمقارنة كميتين من نفس النوع. وتُعبّر عن العلاقة بين جزء وجزء، أو جزء وكل، أو كل وجزء.</p></div>
+<div class="info-box blue"><div class="ib-title">📐 أشكال النسبة الثلاثة — Three Forms</div>
+<p>You can express the ratio between <strong>a</strong> and <strong>b</strong> in three ways:</p>
+<div class="ratio-display">
+  <div class="ratio-form"><div class="big">a/b</div><div class="lbl">Fraction كسر</div></div>
+  <div class="ratio-form"><div class="big">a : b</div><div class="lbl">Colon نقطتان</div></div>
+  <div class="ratio-form"><div class="big">a to b</div><div class="lbl">Word كلمة</div></div>
+</div>
+<p style="font-size:0.84rem;color:#636e72">Where <strong>a</strong> and <strong>b</strong> are the two <strong>terms — حدّا</strong> the ratio.</p></div>
+<div class="info-box yellow"><div class="ib-title">⚠️ Important — ملاحظة مهمة</div>
+<p>The <strong>order of terms matters!</strong> 7:15 is NOT the same as 15:7</p>
+<p class="ar">ترتيب الحدود مهم جداً! 7:15 تختلف عن 15:7</p></div>
+</div>`},
+
+{t:"📖 Example 1 — مثال: فرقة الجوقة",h:`
+<div class="slide-body">
+<div class="info-box yellow"><div class="ib-title">📝 Problem — المسألة</div>
+<p>A choir has <strong>15 pupils</strong>: <strong>7 boys</strong> and the rest are <strong>girls</strong>.</p>
+<p>Girls = 15 − 7 = <strong>8 girls</strong></p>
+<p class="ar">فرقة موسيقية: 15 تلميذ، 7 أولاد والباقي بنات → البنات = 8</p></div>
+
+<div class="ex-box"><div class="ex-title">1️⃣ Boys to Total — جزء إلى كل (part to whole)</div>
+<div class="ex-step"><span class="math-line">7 : 15</span></div></div>
+
+<div class="ex-box"><div class="ex-title">2️⃣ Girls to Boys — جزء إلى جزء (part to part)</div>
+<div class="ex-step"><span class="math-line">8 : 7</span></div></div>
+
+<div class="ex-box"><div class="ex-title">3️⃣ Total to Girls — كل إلى جزء (whole to part)</div>
+<div class="ex-step"><span class="math-line">15 : 8</span></div></div>
+
+<div class="info-box teal"><div class="ib-title">💡 Remember — تذكر</div>
+<ul>
+<li>Part to Part: compare two parts مقارنة جزأين</li>
+<li>Part to Whole: compare a part to the total مقارنة جزء بالكل</li>
+<li>Whole to Part: compare the total to a part مقارنة الكل بجزء</li>
+</ul></div>
+</div>`},
+
+{t:"🔄 Equivalent Ratios — النسب المتكافئة",h:`
+<div class="slide-body">
+<div class="info-box blue"><div class="ib-title">📋 Definition — التعريف</div>
+<p>Equivalent ratios have the <strong>same value</strong>. You find them by multiplying or dividing <strong>both terms</strong> by the <strong>same non-zero number</strong>.</p>
+<p class="ar">النسب المتكافئة لها نفس القيمة. نحصل عليها بضرب أو قسمة الحدين في نفس العدد (غير الصفر)</p></div>
+
+<div class="ex-box"><div class="ex-title">📖 Example 2 — Two ratios equivalent to 16/24</div>
+<div class="ex-step">✖️ Multiply both by 2: <span class="math-line">16×2 / 24×2 = 32/48</span> ✅</div>
+<div class="ex-step">➗ Divide both by 8: <span class="math-line">16÷8 / 24÷8 = 2/3</span> ✅</div></div>
+
+<div class="info-box green"><div class="ib-title">✅ How to CHECK equivalence — كيف تتحقق</div>
+<p>Cross multiply — اضرب طرفياً:</p>
+<p><span class="math-line">a/b = c/d → a×d = b×c</span></p>
+<p>Example: 2/3 = 16/24 → 2×24=48 and 3×16=48 ✅</p>
+<p class="ar">اضرب الطرف الأول في مقام الثاني والعكس. إذا تساويا فالنسبتان متكافئتان ✅</p></div>
+</div>`},
+
+{t:"✂️ Simplest Form — النسبة في أبسط صورة",h:`
+<div class="slide-body">
+<div class="info-box blue"><div class="ib-title">✂️ How to simplify — كيف تُبسّط</div>
+<p>Divide both terms by their <strong>GCF (Greatest Common Factor)</strong> — العامل المشترك الأكبر.</p>
+<p>Keep dividing until the only common factor is <strong>1</strong>.</p>
+<p class="ar">اقسم الحدين على HCF حتى لا يبقى عامل مشترك غير 1</p></div>
+
+<div class="ex-box"><div class="ex-title">📖 Example 4 — Simplest form of 30 : 20</div>
+<div class="ex-step">GCF of 30 and 20 = <strong>10</strong></div>
+<div class="ex-step"><span class="math-line">30÷10 : 20÷10 = 3 : 2</span> ✅</div>
+<div class="ex-step" style="margin-top:8px">Or step by step: <span class="math-line">30:20 →÷2→ 15:10 →÷5→ 3:2</span> ✅</div></div>
+
+<div class="info-box orange"><div class="ib-title">📝 Are You Ready — Q1 Practice</div>
+<ul>
+<li>48:16 → GCF=16 → <strong>3:1</strong> ✅</li>
+<li>14:35 → GCF=7 → <strong>2:5</strong> ✅</li>
+<li>84/40 → GCF=4 → <strong>21/10</strong> ✅</li>
+<li>50:75 → GCF=25 → <strong>2:3</strong> ✅</li>
+</ul></div>
+</div>`},
+
+{t:"🔍 Finding Unknown & Rate — الحد المجهول والمعدل",h:`
+<div class="slide-body">
+<div class="ex-box"><div class="ex-title">📖 Example 3 — Find X if 3:5 = X:15</div>
+<div class="ex-step">5 × <strong>3</strong> = 15 → multiply 3 by <strong>3</strong> too</div>
+<div class="ex-step"><span class="math-line">X = 3 × 3 = 9</span> ✅</div>
+<div class="ex-step" style="margin-top:6px">Or cross multiply: <span class="math-line">3×15 = 5×X → X = 9</span> ✅</div></div>
+
+<div class="ex-box"><div class="ex-title">📝 Are You Ready Q4 — Find X if X:18 = 2/3</div>
+<div class="ex-step">3 × <strong>6</strong> = 18 → multiply 2 by <strong>6</strong> too</div>
+<div class="ex-step"><span class="math-line">X = 2 × 6 = 12</span> ✅</div></div>
+
+<div class="info-box teal"><div class="ib-title">⚡ Rate & Unit Rate — المعدل الوحدي</div>
+<p>A <strong>rate</strong> compares two quantities with <strong>different units</strong>.</p>
+<p>A <strong>unit rate</strong> has denominator = 1.</p>
+<p>Example: <span class="math-line">180 km ÷ 3 hrs = 60 km/hr</span> (unit rate)</p>
+<p class="ar">المعدل الوحدي: اقسم حتى يصبح المقام = 1</p></div>
+</div>`},
+
+{t:"🌟 Ready for the Quiz!",h:`
+<div class="slide-body">
+<p>Great revision! You're now ready to tackle the Get Ready questions! 💪</p>
+<p class="ar">مراجعة ممتازة! أنت الآن مستعد لأسئلة "هل أنت مستعد؟" 🎯</p>
+<div class="info-box green"><div class="ib-title">✅ What you revised — ما راجعته</div>
+<ul>
+<li>✅ Definition & forms of ratio — تعريف وأشكال النسبة</li>
+<li>✅ Part:Part — Part:Whole — Whole:Part</li>
+<li>✅ Equivalent ratios — النسب المتكافئة</li>
+<li>✅ Simplest form — أبسط صورة</li>
+<li>✅ Finding unknown term — إيجاد الحد المجهول</li>
+<li>✅ Rate & Unit Rate — المعدل الوحدي</li>
+</ul></div>
+<div class="info-box yellow"><div class="ib-title">📝 Are You Ready? Quiz — 25 Questions</div>
+<p>All questions from the <strong>"Are You Ready?!"</strong> section + book examples.</p>
+<p class="ar">جميع الأسئلة من قسم "هل أنت مستعد؟" وأمثلة الكتاب ✅</p></div>
+</div>`}
+];
+
+// =================== QUIZ QUESTIONS ===================
+const _Q=Object.freeze([
+// --- RATIO DEFINITION ---
+Object.freeze({src:'book',tag:'Get Ready',sec:'Ratio Definition',
+q:"A ratio is a method of comparing two quantities of the ________ kind.",
+qa:"النسبة هي طريقة لمقارنة كميتين من ________ النوع",
+o:["A. different","B. same","C. any","D. whole"],c:1,
+s:["A ratio compares two quantities OF THE SAME KIND","e.g. boys to girls (both people), km to km","Answer: B ✅"],
+sa:"النسبة تقارن كميتين من نفس النوع ✅"}),
+
+Object.freeze({src:'book',tag:'Get Ready',sec:'Ratio Definition',
+q:"Which is NOT a valid form to write a ratio?",
+qa:"أي من التالية ليست طريقة صحيحة لكتابة النسبة؟",
+o:["A. a/b","B. a : b","C. a to b","D. a + b"],c:3,
+s:["Three valid forms: fraction (a/b), colon (a:b), word (a to b)","a+b is addition, not a ratio","Answer: D ✅"],
+sa:"الأشكال الثلاثة: a/b و a:b و 'a to b'. الجمع ليس نسبة ✅"}),
+
+Object.freeze({src:'book',tag:'Get Ready',sec:'Ratio Definition',
+q:"The two numbers in a ratio are called its ________.",
+qa:"العددان في النسبة يُسميان ________",
+o:["A. factors","B. terms","C. multiples","D. fractions"],c:1,
+s:["The two numbers in a ratio are called TERMS","e.g. in 3:5, terms are 3 and 5","Answer: B ✅"],
+sa:"العددان في النسبة يُسميان الحدّين (terms) ✅"}),
+
+Object.freeze({src:'book',tag:'Get Ready',sec:'Ratio Definition',
+q:"The ratio 7:15 is ________ the ratio 15:7.",
+qa:"النسبة 7:15 ________ النسبة 15:7",
+o:["A. equal to","B. equivalent to","C. not the same as","D. a simplification of"],c:2,
+s:["Order matters in ratios!","7:15 means 7 out of 15 (boys to total)","15:7 means 15 out of 7 (total to boys) — completely different","Answer: C ✅"],
+sa:"ترتيب الحدود مهم! 7:15 تختلف تماماً عن 15:7 ✅"}),
+
+// --- CHOIR (PART:PART, PART:WHOLE) ---
+Object.freeze({src:'book',tag:'Example 1',sec:'Part to Whole',
+q:"A choir: 15 pupils, 7 boys, rest are girls.\nRatio of BOYS to TOTAL = ?",
+qa:"فرقة: 15 تلميذ، 7 أولاد والباقي بنات.\nnسبة الأولاد إلى الإجمالي = ؟",
+o:["A. 7 : 8","B. 8 : 15","C. 7 : 15","D. 15 : 7"],c:2,
+s:["Boys = 7 | Total = 15","Boys to Total = 7 : 15 (part to whole)","Answer: C ✅"],
+sa:"الأولاد=7 والإجمالي=15 → 7:15 (جزء إلى كل) ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Part to Part',
+q:"A choir: 15 pupils, 7 boys, rest are girls.\nRatio of GIRLS to BOYS = ?",
+qa:"فرقة: 15 تلميذ، 7 أولاد والباقي بنات.\nنسبة البنات إلى الأولاد = ؟",
+o:["A. 7 : 8","B. 8 : 7","C. 8 : 15","D. 15 : 8"],c:1,
+s:["Girls = 15 - 7 = 8 | Boys = 7","Girls to Boys = 8 : 7 (part to part)","Answer: B ✅"],
+sa:"البنات=8 والأولاد=7 → 8:7 (جزء إلى جزء) ✅"}),
+
+Object.freeze({src:'book',tag:'Example 1',sec:'Whole to Part',
+q:"A choir: 15 pupils, 7 boys, rest are girls.\nRatio of TOTAL to GIRLS = ?",
+qa:"فرقة: 15 تلميذ، 7 أولاد والباقي بنات.\nنسبة الإجمالي إلى البنات = ؟",
+o:["A. 8 : 15","B. 15 : 7","C. 7 : 15","D. 15 : 8"],c:3,
+s:["Total = 15 | Girls = 8","Total to Girls = 15 : 8 (whole to part)","Answer: D ✅"],
+sa:"الإجمالي=15 والبنات=8 → 15:8 (كل إلى جزء) ✅"}),
+
+// --- ARE YOU READY Q2 ---
+Object.freeze({src:'book',tag:'Are You Ready Q2',sec:'Equivalent Ratios',
+q:"Ahmed scored 8 goals out of 10 attempts.\nAkram scored 3 goals out of 5 attempts.\nAre the two ratios equivalent?",
+qa:"أحمد: 8 أهداف من 10 محاولات | أكرم: 3 أهداف من 5 محاولات\nهل النسبتان متكافئتان؟",
+o:["A. Yes — 8/10 = 4/5 and 3/5 ≠ 4/5, so NO","B. Yes — both equal 4/5","C. No — 8/10 ≠ 3/5","D. Cannot determine"],c:2,
+s:["Ahmed: 8/10 → simplify: 8÷2/10÷2 = 4/5","Akram: 3/5","Is 4/5 = 3/5? NO! 4≠3","Answer: C — NOT equivalent ✅"],
+sa:"أحمد: 8/10 = 4/5 | أكرم: 3/5 | 4/5 ≠ 3/5 → غير متكافئتان ✅"}),
+
+// --- EQUIVALENT RATIOS ---
+Object.freeze({src:'book',tag:'Example 2',sec:'Equivalent Ratios',
+q:"Write a ratio equivalent to 16/24 by multiplying both terms by 2.",
+qa:"اكتب نسبة مكافئة لـ 16/24 بضرب الحدين في 2",
+o:["A. 32/24","B. 16/48","C. 32/48","D. 8/12"],c:2,
+s:["16 × 2 = 32 | 24 × 2 = 48","New ratio = 32/48","Answer: C ✅"],
+sa:"16×2=32 و 24×2=48 → 32/48 ✅"}),
+
+Object.freeze({src:'book',tag:'Example 2',sec:'Equivalent Ratios',
+q:"Write a ratio equivalent to 16/24 by dividing both terms by 8.",
+qa:"اكتب نسبة مكافئة لـ 16/24 بقسمة الحدين على 8",
+o:["A. 4/6","B. 2/3","C. 8/12","D. 1/3"],c:1,
+s:["16 ÷ 8 = 2 | 24 ÷ 8 = 3","New ratio = 2/3","Answer: B ✅"],
+sa:"16÷8=2 و 24÷8=3 → 2/3 ✅"}),
+
+// --- ARE YOU READY Q3 ---
+Object.freeze({src:'book',tag:'Are You Ready Q3',sec:'Equivalent Ratios',
+q:"Which of the following is equivalent to 18 : 8?",
+qa:"أي النسب التالية مكافئة لـ 18:8؟",
+o:["A. 4 : 9","B. 16 : 36","C. 54 : 24","D. 32 : 72"],c:2,
+s:["18:8 → simplest = 9:4","Check 54:24 → ÷6 = 9:4 ✅","Check 16:36 → ÷4 = 4:9 (reversed ❌)","Check 32:72 → ÷8 = 4:9 (reversed ❌)","Check 4:9 (reversed ❌)","Answer: C ✅"],
+sa:"54÷6 : 24÷6 = 9:4 وهي مكافئة لـ 18:8 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q3',sec:'Equivalent Ratios',
+q:"Which ratio below is NOT equivalent to 18 : 8?",
+qa:"أي النسب التالية غير مكافئة لـ 18:8؟",
+o:["A. 54 : 24","B. 90/40","C. 9 : 4","D. 32 : 72"],c:3,
+s:["18:8 → simplest = 9:4","54:24 ÷6 = 9:4 ✅ | 90/40 ÷10 = 9/4 ✅ | 9:4 ✅","32:72 ÷8 = 4:9 ❌ (reversed)","Answer: D — 32:72 is NOT equivalent ✅"],
+sa:"32:72 = 4:9 وهي عكس 9:4، ليست مكافئة ❌"}),
+
+// --- SIMPLEST FORM ---
+Object.freeze({src:'book',tag:'Example 4',sec:'Simplest Form',
+q:"What is the simplest form of 30 : 20?",
+qa:"ما أبسط صورة لـ 30:20؟",
+o:["A. 6 : 4","B. 15 : 10","C. 3 : 2","D. 2 : 3"],c:2,
+s:["GCF of 30 and 20 = 10","30÷10 : 20÷10 = 3 : 2","Answer: C ✅"],
+sa:"العامل المشترك الأكبر = 10 → 3:2 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q1',sec:'Simplest Form',
+q:"Simplest form of 48 : 16 = ?",
+qa:"أبسط صورة لـ 48:16 = ؟",
+o:["A. 4 : 1","B. 3 : 1","C. 6 : 2","D. 24 : 8"],c:1,
+s:["GCF of 48 and 16 = 16","48÷16 : 16÷16 = 3 : 1","Answer: B ✅"],
+sa:"48÷16 : 16÷16 = 3:1 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q1',sec:'Simplest Form',
+q:"Simplest form of 14 : 35 = ?",
+qa:"أبسط صورة لـ 14:35 = ؟",
+o:["A. 2 : 5","B. 7 : 5","C. 2 : 7","D. 1 : 5"],c:0,
+s:["GCF of 14 and 35 = 7","14÷7 : 35÷7 = 2 : 5","Answer: A ✅"],
+sa:"14÷7 : 35÷7 = 2:5 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q1',sec:'Simplest Form',
+q:"Simplest form of 84/40 = ?",
+qa:"أبسط صورة لـ 84/40 = ؟",
+o:["A. 42/20","B. 21/10","C. 7/4","D. 14/8"],c:1,
+s:["GCF of 84 and 40 = 4","84÷4 = 21 | 40÷4 = 10","Answer: B ✅"],
+sa:"84÷4 : 40÷4 = 21:10 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q1',sec:'Simplest Form',
+q:"Simplest form of 50 : 75 = ?",
+qa:"أبسط صورة لـ 50:75 = ؟",
+o:["A. 10 : 15","B. 5 : 7","C. 2 : 3","D. 25 : 37"],c:2,
+s:["GCF of 50 and 75 = 25","50÷25 : 75÷25 = 2 : 3","Answer: C ✅"],
+sa:"50÷25 : 75÷25 = 2:3 ✅"}),
+
+// --- FINDING UNKNOWN ---
+Object.freeze({src:'book',tag:'Example 3',sec:'Finding Unknown',
+q:"If 3 : 5 is equivalent to X : 15, find X.",
+qa:"إذا كانت 3:5 مكافئة لـ X:15، أوجد X",
+o:["A. X = 5","B. X = 6","C. X = 9","D. X = 12"],c:2,
+s:["5 × 3 = 15, so multiply both terms by 3","X = 3 × 3 = 9","Check: 3×15=45 = 5×9=45 ✅","Answer: C ✅"],
+sa:"5×3=15 → X=3×3=9 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q4',sec:'Finding Unknown',
+q:"If X : 18 is equivalent to 2/3, what is X?\n(a) 27  (b) 17  (c) 12  (d) 2",
+qa:"إذا كانت X:18 مكافئة لـ 2/3، ما قيمة X؟\n(أ) 27  (ب) 17  (ج) 12  (د) 2",
+o:["A. 27","B. 17","C. 12","D. 2"],c:2,
+s:["2/3 = X/18","3 × 6 = 18, so multiply 2 by 6 too","X = 2 × 6 = 12","Check: 2×18=36 = 3×12=36 ✅","Answer: C ✅"],
+sa:"3×6=18 → X=2×6=12 ✅"}),
+
+Object.freeze({src:'book',tag:'Finding Unknown',sec:'Finding Unknown',
+q:"If 4 : 7 = 12 : Y, find Y.",
+qa:"إذا كانت 4:7 = 12:Y، أوجد Y",
+o:["A. 14","B. 21","C. 28","D. 3"],c:1,
+s:["4 × 3 = 12, so multiply 7 by 3 too","Y = 7 × 3 = 21","Check: 4×21=84 = 7×12=84 ✅","Answer: B ✅"],
+sa:"4×3=12 → Y=7×3=21 ✅"}),
+
+// --- ARE YOU READY Q5 ---
+Object.freeze({src:'book',tag:'Are You Ready Q5',sec:'Part to Whole',
+q:"Ratio of boys to girls = 3 : 5.\nWhat is the ratio of GIRLS to TOTAL?\n(a) 3:5  (b) 5:3  (c) 3:8  (d) 5:8",
+qa:"نسبة الأولاد إلى البنات = 3:5.\nما نسبة البنات إلى إجمالي الأطفال؟",
+o:["A. 3 : 5","B. 5 : 3","C. 3 : 8","D. 5 : 8"],c:3,
+s:["Boys = 3 parts | Girls = 5 parts | Total = 3+5 = 8","Girls to Total = 5 : 8","Answer: D ✅"],
+sa:"الأولاد=3 والبنات=5 والإجمالي=8 → البنات:الإجمالي = 5:8 ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q5',sec:'Part to Whole',
+q:"Ratio of boys to girls = 3 : 5.\nWhat is the ratio of BOYS to TOTAL?\n(a) 3:5  (b) 5:3  (c) 3:8  (d) 5:8",
+qa:"نسبة الأولاد إلى البنات = 3:5.\nما نسبة الأولاد إلى إجمالي الأطفال؟",
+o:["A. 3 : 5","B. 5 : 3","C. 3 : 8","D. 5 : 8"],c:2,
+s:["Boys = 3 parts | Girls = 5 parts | Total = 3+5 = 8","Boys to Total = 3 : 8","Answer: C ✅"],
+sa:"الأولاد=3 والإجمالي=8 → الأولاد:الإجمالي = 3:8 ✅"}),
+
+// --- RATE & UNIT RATE ---
+Object.freeze({src:'book',tag:'Rate',sec:'Rate & Unit Rate',
+q:"180 km in 3 hours. What is the unit rate?",
+qa:"180 كيلومتر في 3 ساعات. ما المعدل الوحدي؟",
+o:["A. 30 km/hr","B. 90 km/hr","C. 60 km/hr","D. 540 km/hr"],c:2,
+s:["Unit rate: divide until denominator = 1","180 ÷ 3 = 60 km per hour","Answer: C ✅"],
+sa:"180÷3 = 60 كيلومتر/ساعة ✅"}),
+
+Object.freeze({src:'book',tag:'Are You Ready Q6',sec:'Rate & Unit Rate',
+q:"Reading 45 pages in 3 hours. What is the unit rate?",
+qa:"قراءة 45 صفحة في 3 ساعات. ما المعدل الوحدي؟",
+o:["A. 45 pages/hr","B. 3 pages/hr","C. 135 pages/hr","D. 15 pages/hr"],c:3,
+s:["Unit rate: divide both by 3","45 ÷ 3 = 15 pages per hour","Answer: D ✅"],
+sa:"45÷3 = 15 صفحة/ساعة ✅"}),
+
+Object.freeze({src:'book',tag:'Rate',sec:'Rate & Unit Rate',
+q:"A ratio comparing two quantities with DIFFERENT units is called a ________.",
+qa:"النسبة التي تقارن كميتين بوحدتين مختلفتين تُسمى ________",
+o:["A. equivalent ratio","B. unit rate","C. rate","D. simplest form"],c:2,
+s:["A RATE compares two different units (e.g. km vs hrs)","A unit rate is a special rate with denominator = 1","Answer: C ✅"],
+sa:"المعدل (rate) يقارن كميتين بوحدتين مختلفتين ✅"})
+]);
+
+// =================== STATE ===================
+let _n='',_li=0,_cq=0,_sc=0,_ua=[],_ti=null,_qs=0,_st=0,_ms=0,_pts=0,_mode='n',_qq=[],_lsw=[],_ra2=[],_sCtx=null,_dr=false;
+const _so=[],_si={};
+const _pal=['#e84118','#273c75','#0097e6','#8c7ae6','#e67e22','#44bd32','#fd79a8','#ffd32a'];
+_Q.forEach(q=>{if(!_so.includes(q.sec))_so.push(q.sec);});
+_so.forEach((s,i)=>{_si[s]=i;});
+function _bs(i){const c=_pal[i%_pal.length];return `background:${c}1a;color:${c};`;}
+function _ss(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function _pt(f,t){try{const c=new(window.AudioContext||window.webkitAudioContext)();let x=c.currentTime;f.forEach((v,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=t||'sine';o.frequency.value=v;g.gain.setValueAtTime(0.18,x+i*0.12);g.gain.exponentialRampToValueAtTime(0.001,x+i*0.12+0.22);o.connect(g);g.connect(c.destination);o.start(x+i*0.12);o.stop(x+i*0.12+0.25);});}catch(e){}}
+function _pc(){_pt([523.25,659.25,783.99],'sine');}
+function _pw(){_pt([300,190],'sawtooth');}
+function _psk(){_pt([659.25,783.99,987.77,1318.51],'triangle');}
+function _sl(){const v=document.getElementById('studentName').value.trim();if(!v){document.getElementById('studentName').style.borderColor='var(--red)';return;}_n=v;_li=0;document.getElementById('lessonTotal').textContent=_LS.length;_ss('lessonScreen');_rl();}
+function _rl(){const s=_LS[_li];document.getElementById('lessonNum').textContent=_li+1;document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;document.getElementById('btnLessonBack').disabled=_li===0;const f=document.getElementById('btnLessonFwd');if(_li===_LS.length-1){f.textContent='🚀 Start the Quiz!';f.className='btn-lesson go-quiz';}else{f.textContent='Next ➡️';f.className='btn-lesson fwd';}window.scrollTo(0,0);}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}else _smq();}
+function _smq(){_mode='n';_qq=[..._Q];_cq=0;_sc=0;_ua=[];_st=0;_ms=0;_pts=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_qq.length;document.getElementById('scoreLabel').textContent='OUT OF '+_qq.length;_lq();}
+function _lt(){clearInterval(_ti);_qs=Date.now();document.getElementById('qTimer').textContent='0';_ti=setInterval(()=>{document.getElementById('qTimer').textContent=Math.floor((Date.now()-_qs)/1000);},1000);}
+function _stm(){clearInterval(_ti);return Math.round((Date.now()-_qs)/1000);}
+function _ts(){const b=document.getElementById('scratchpadBox');const sh=b.style.display==='none'||!b.style.display;b.style.display=sh?'block':'none';if(sh)_esp();}
+function _esp(){const cv=document.getElementById('scratchCanvas');const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=180;_sCtx=cv.getContext('2d');_sCtx.strokeStyle='#2d3436';_sCtx.lineWidth=3;_sCtx.lineCap='round';_sCtx.lineJoin='round';cv.onpointerdown=e=>{_dr=true;_sCtx.beginPath();_sCtx.moveTo(e.offsetX,e.offsetY);};cv.onpointermove=e=>{if(!_dr)return;_sCtx.lineTo(e.offsetX,e.offsetY);_sCtx.stroke();};cv.onpointerup=()=>{_dr=false;};cv.onpointerleave=()=>{_dr=false;};}
+function _cs(){if(_sCtx)_sCtx.clearRect(0,0,_sCtx.canvas.width,_sCtx.canvas.height);}
+function _rsp(){document.getElementById('scratchpadBox').style.display='none';if(_sCtx)_cs();}
+function _lq(){const q=_qq[_cq];document.getElementById('qTotal').textContent=_qq.length;document.getElementById('qNum').textContent=_cq+1;document.getElementById('qNumLabel').textContent='Q'+(_cq+1);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;document.getElementById('progressFill').style.width=(_cq/_qq.length*100)+'%';document.getElementById('qText').textContent=q.q;document.getElementById('qAr').textContent=q.qa||'';let bd=`<div class="topic-badge" style="${_bs(_si[q.sec]??0)}">${q.sec}</div>`;if(q.src==='exam')bd+=`<span class="source-tag exam">📍 Exam${q.tag?' — '+q.tag:''}</span>`;else bd+=`<span class="source-tag book">📘 Book${q.tag?' — '+q.tag:''}</span>`;document.getElementById('badgeRow').innerHTML=bd;document.getElementById('stepsBox').style.display='none';document.getElementById('feedbackBox').style.display='none';document.getElementById('feedbackBox').className='feedback-box';document.getElementById('btnNext').style.display='none';_rsp();const g=document.getElementById('optionsGrid');g.innerHTML='';q.o.forEach((op,i)=>{const b=document.createElement('button');b.className='option-btn';b.textContent=op;b.onclick=()=>_sa(i);g.appendChild(b);});_lt();}
+function _sh(){const q=_qq[_cq];const b=document.getElementById('stepsBox');b.innerHTML=`<div class="steps-title">💡 Hint (Step by Step):</div><ol>${q.s.map(x=>`<li>${x}</li>`).join('')}</ol>${q.sa?`<div class="ar" style="margin-top:6px">🇪🇬 ${q.sa}</div>`:''}`;b.style.display='block';}
+function _sa(i){const q=_qq[_cq];const el=_stm();const bs=document.querySelectorAll('.option-btn');bs.forEach(b=>b.disabled=true);const ok=i===q.c;bs[i].classList.add(ok?'correct':'wrong');if(!ok)bs[q.c].classList.add('correct');const rec={q:q.q,qa:q.qa||'',ch:q.o[i],co:q.o[q.c],ok:ok,t:el,sec:q.sec,qo:q};let bm='';if(ok){_sc++;_pts+=10;_st++;if(_st>_ms)_ms=_st;if(_st>0&&_st%5===0){_pts+=20;bm=` 🔥 ${_st} streak! +20 bonus!`;_psk();}else _pc();}else{_st=0;_pw();}if(_mode==='r')_ra2.push(rec);else _ua.push(rec);document.getElementById('streakLive').textContent=_st;document.getElementById('pointsLive').textContent=_pts;const fb=document.getElementById('feedbackBox');fb.className='feedback-box '+(ok?'correct':'wrong');fb.innerHTML=ok?`✅ Correct! 🌟 (${el}s) +10 pts${bm}`:`❌ Correct answer: <strong>${q.o[q.c]}</strong> (${el}s)<div class="ar">الإجابة الصحيحة: ${q.o[q.c]}</div>`;fb.style.display='block';document.getElementById('btnNext').style.display='block';}
+function _nq(){_cq++;if(_cq<_qq.length)_lq();else if(_mode==='r')_srr();else _sres();}
+function _sres(){_ss('resultScreen');const tot=_qq.length,wr=tot-_sc,pct=_sc/tot;const tt=_ua.reduce((s,a)=>s+(a.t||0),0),avg=_ua.length?Math.round(tt/_ua.length):0;document.getElementById('scoreNum').textContent=_sc;document.getElementById('scoreLabel').textContent='OUT OF '+tot;document.getElementById('statCorrect').textContent=_sc;document.getElementById('statWrong').textContent=wr;document.getElementById('statAvgTime').textContent=avg+'s';document.getElementById('resultName').textContent='👤 '+_n;let em='🏆',ti='Outstanding!',gm='You\'re fully ready for Lesson 1! 🎉';if(pct<1&&pct>=0.9){em='🥇';ti='Excellent!';gm='Almost perfect — you\'re ready! 🌟';}else if(pct>=0.7){em='😊';ti='Good Job!';gm='Great effort! Review a little then go to Lesson 1! 💪';}else if(pct>=0.5){em='📚';ti='Keep Practicing!';gm='راجع النسبة وحاول تاني قبل ما تبدأ الدرس! 🔄';}else{em='💡';ti:"Study More First!";gm='راجع الشرح كويس وحاول تاني! 🌈';}document.getElementById('resultEmoji').textContent=em;document.getElementById('resultTitle').textContent=ti;document.getElementById('gradeMsg').textContent=gm;const st=Math.round(pct*5);document.getElementById('starRow').innerHTML=Array.from({length:5},(_,i)=>`<span style="animation:pop .4s ease ${i*0.1}s both;display:inline-block">${i<st?'⭐':'☆'}</span>`).join('');const bg=[];if(pct>=1)bg.push('🏆 Ratio Master');if(_ms>=5)bg.push('🔥 Streak Hero');if(avg<=10&&pct>=0.7)bg.push('⚡ Speed Star');if(bg.length===0)bg.push('🌟 Quiz Completed');document.getElementById('badgesRow').innerHTML=bg.map(b=>`<div class="badge-chip">${b}</div>`).join('');const bySec={};_ua.forEach(a=>{if(!bySec[a.sec])bySec[a.sec]={c:0,t:0};bySec[a.sec].t++;if(a.ok)bySec[a.sec].c++;});const str=[],wk=[];Object.keys(bySec).forEach(sec=>{const s=bySec[sec];if(s.c===s.t)str.push(sec);else wk.push({sec,acc:s.c/s.t});});wk.sort((a,b)=>a.acc-b.acc);document.getElementById('repAccuracy').textContent=Math.round(pct*100)+'%';const spd=avg<=8?'⚡ Fast':avg<=15?'👍 Good':'🐢 Steady';document.getElementById('repSpeed').textContent=spd+' ('+avg+'s avg)';document.getElementById('repStrengths').textContent=str.length?str.join(', '):'—';document.getElementById('repWeak').textContent=wk.length?wk.map(w=>w.sec).join(', '):'None! 🎉';document.getElementById('repSuggestion').textContent=wk.length===0?'👉 Perfect! You\'re totally ready for Lesson 1! 🎉':`👉 Review "${wk[0].sec}" before starting Lesson 1!`;const wa=_ua.filter(a=>!a.ok);if(wa.length>0){document.getElementById('correctionsCard').style.display='block';document.getElementById('correctionsList').innerHTML=wa.map(a=>`<div class="correction-item"><div class="corr-q">Q: ${a.q.split('\n')[0]}</div><div class="corr-your">❌ Your answer: ${a.ch} (${a.t}s)</div><div class="corr-right">✅ Correct: ${a.co}</div></div>`).join('');document.getElementById('btnRetryWrong').classList.remove('disabled');document.getElementById('btnRetryWrong').textContent=`🔁 Retry ${wa.length} Wrong Question${wa.length>1?'s':''}`;}else{document.getElementById('correctionsCard').style.display='none';document.getElementById('btnRetryWrong').classList.add('disabled');document.getElementById('btnRetryWrong').textContent='🎉 No wrong answers!';}const msg=encodeURIComponent(`🚦 Grade 7 — Get Ready for Lesson 1: Ratio\n👤 Student: ${_n}\n🎯 Score: ${_sc}/${tot} (${Math.round(pct*100)}%)\n⭐ Points: ${_pts} | 🔥 Best Streak: ${_ms}\n⏱️ Avg: ${avg}s\n🏅 Badges: ${bg.join(', ')}\n`+(wk.length?`📌 Needs practice: ${wk.map(w=>w.sec).join(', ')}\n`:'')+(wa.length>0?`\n📝 Wrong Qs:\n`+wa.map(a=>`• ${a.q.split('\n')[0].substring(0,40)} → ✅ ${a.co}`).join('\n'):`\n🌟 All correct!`));document.getElementById('waLink').href=`https://wa.me/201061782782?text=${msg}`;}
+function _rw(){const wq=_ua.filter(a=>!a.ok).map(a=>a.qo);if(wq.length===0)return;_mode='r';_qq=wq;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=wq.length;_lq();}
+function _ra(){if(_lsw.length===0)return;_mode='r';_qq=_lsw;_cq=0;_ra2=[];_st=0;_ss('quizScreen');document.getElementById('qTotal').textContent=_lsw.length;_lq();}
+function _srr(){const fx=_ra2.filter(a=>a.ok).length;const sw=_ra2.filter(a=>!a.ok);_lsw=sw.map(a=>a.qo);document.getElementById('retryName').textContent='👤 '+_n;document.getElementById('retryScoreNum').textContent=fx;document.getElementById('retryScoreLabel').textContent='OUT OF '+_ra2.length+' FIXED';if(sw.length===0){document.getElementById('retryEmoji').textContent='🎉';document.getElementById('retryMsg').textContent=`You fixed all ${fx}! Now you're ready for Lesson 1! 🌟`;document.getElementById('btnRetryAgain').style.display='none';}else{document.getElementById('retryEmoji').textContent='💪';document.getElementById('retryMsg').textContent=`Fixed ${fx}/${_ra2.length}. ${sw.length} still need practice!`;document.getElementById('btnRetryAgain').style.display='block';}_ss('retryResultScreen');}
+function _rq(){_smq();}
+window._sl=_sl;window._lb=_lb;window._lf=_lf;window._sh=_sh;window._ts=_ts;window._cs=_cs;window._nq=_nq;window._rw=_rw;window._ra=_ra;window._rq=_rq;window._ss=_ss;
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrictKey&&['u','s','i','j','p'].includes(e.key.toLowerCase()))){e.preventDefault();}});
+})();
+</script>
+</body>
+</html>
